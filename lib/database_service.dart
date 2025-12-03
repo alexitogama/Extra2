@@ -40,28 +40,24 @@ class DatabaseService {
     ''');
   }
 
-  // Insertar una canción
   Future<AudioItem> insertAudioItem(AudioItem audioItem) async {
     final db = await instance.database;
     final id = await db.insert('audioitem', audioItem.toMap());
     return audioItem.copyWith(id: id);
   }
 
-  // Obtener todas las canciones
   Future<List<AudioItem>> getAllAudioItems() async {
     final db = await instance.database;
     final result = await db.query('audioitem', orderBy: 'id ASC');
     return result.map((map) => AudioItem.fromMap(map)).toList();
   }
 
-  // Verificar si la tabla tiene datos
   Future<bool> hasAudioItems() async {
     final db = await instance.database;
     final result = await db.query('audioitem', limit: 1);
     return result.isNotEmpty;
   }
 
-  // Cargar canciones iniciales (solo la primera vez)
   Future<void> loadInitialAudioItems() async {
     final hasData = await hasAudioItems();
 
@@ -123,7 +119,6 @@ class DatabaseService {
     }
   }
 
-  // Actualizar una canción
   Future<int> updateAudioItem(AudioItem audioItem) async {
     final db = await instance.database;
     return db.update(
@@ -134,7 +129,6 @@ class DatabaseService {
     );
   }
 
-  // Eliminar una canción
   Future<int> deleteAudioItem(int id) async {
     final db = await instance.database;
     return db.delete(
@@ -144,7 +138,6 @@ class DatabaseService {
     );
   }
 
-  // Cerrar la base de datos
   Future<void> close() async {
     final db = await instance.database;
     await db.close();

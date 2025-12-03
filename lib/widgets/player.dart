@@ -48,7 +48,7 @@ class _PlayerState extends State<Player> {
 
       // Inicializar el PlayerBloc con las canciones de la BD
       if (mounted && audioList.isNotEmpty) {
-        print('✅ Inicializando PlayerBloc con ${audioList.length} canciones');
+        print(' Inicializando PlayerBloc con ${audioList.length} canciones');
         context.read<PlayerBloc>().add(
           InitializePlayer(
             audioList: audioList,
@@ -56,10 +56,10 @@ class _PlayerState extends State<Player> {
           ),
         );
       } else {
-        print('❌ No hay canciones o widget no montado');
+        print(' No hay canciones o widget no montado');
       }
     } catch (e) {
-      print('❌ Error al cargar canciones: $e');
+      print(' Error al cargar canciones: $e');
       setState(() {
         isLoading = false;
       });
@@ -81,7 +81,6 @@ class _PlayerState extends State<Player> {
 
   @override
   Widget build(BuildContext context) {
-    // Mostrar loading mientras se cargan las canciones
     if (isLoading) {
       return const Scaffold(
         backgroundColor: Color(0xffd548ff),
@@ -105,7 +104,6 @@ class _PlayerState extends State<Player> {
       );
     }
 
-    // Mostrar mensaje si no hay canciones
     if (audioList.isEmpty) {
       return Scaffold(
         backgroundColor: const Color(0xffd439ff),
